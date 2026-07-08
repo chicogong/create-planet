@@ -441,8 +441,24 @@ export default function CreatorWorkspace() {
                       {story}
                     </div>
                     
-                    {/* 导出 PDF 按钮 (仅在非打印时显示) */}
-                    <div className="mt-6 flex justify-end print:hidden">
+                    {/* 导出与发送 按钮 (仅在非打印时显示) */}
+                    <div className="mt-6 flex justify-end gap-3 print:hidden">
+                      <button 
+                        onClick={async () => {
+                          try {
+                            const { aimakeHub } = await import("@/lib/aimake-hub-client");
+                            aimakeHub?.init();
+                            await aimakeHub?.setItem("cross_planet_sprite", { name: inputText || "魔法造物", url: resultImage });
+                            alert("✅ 创意资产已注入星际空间站！快去 Code Planet 查收吧！");
+                          } catch (e) {
+                            console.error(e);
+                            alert("发射失败，请重试！");
+                          }
+                        }}
+                        className="px-5 py-2 bg-gradient-to-r from-indigo-500 to-purple-600 text-white text-sm font-semibold rounded-xl shadow-[0_0_15px_rgba(99,102,241,0.4)] hover:shadow-[0_0_25px_rgba(99,102,241,0.6)] hover:scale-105 transition-all flex items-center gap-2"
+                      >
+                        🛸 发送到编程星球
+                      </button>
                       <button 
                         onClick={handleExportPDF}
                         className="px-5 py-2 bg-slate-800 text-white text-sm font-semibold rounded-xl shadow-md hover:bg-slate-700 transition-colors flex items-center gap-2"
