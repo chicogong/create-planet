@@ -448,8 +448,25 @@ export default function CreatorWorkspace() {
                           try {
                             const { aimakeHub } = await import("@/lib/aimake-hub-client");
                             aimakeHub?.init();
-                            await aimakeHub?.setItem("cross_planet_sprite", { name: inputText || "魔法造物", url: resultImage });
-                            alert("✅ 创意资产已注入星际空间站！快去 Code Planet 查收吧！");
+                            
+                            // Fetch existing backpack array
+                            const rawBackpack = await aimakeHub?.getItem("aimake_backpack");
+                            const backpack = Array.isArray(rawBackpack) ? rawBackpack : [];
+                            
+                            // Append new asset
+                            const newItem = {
+                              id: `asset-${Date.now()}`,
+                              type: 'sprite',
+                              name: inputText || "魔法造物",
+                              url: resultImage,
+                              timestamp: Date.now()
+                            };
+                            
+                            backpack.unshift(newItem);
+                            
+                            // Save updated backpack to Hub
+                            await aimakeHub?.setItem("aimake_backpack", backpack);
+                            alert("✅ 创意资产已存入你的【星际大背包】！所有星球互通可用！");
                           } catch (e) {
                             console.error(e);
                             alert("发射失败，请重试！");
@@ -457,7 +474,7 @@ export default function CreatorWorkspace() {
                         }}
                         className="px-5 py-2 bg-gradient-to-r from-indigo-500 to-purple-600 text-white text-sm font-semibold rounded-xl shadow-[0_0_15px_rgba(99,102,241,0.4)] hover:shadow-[0_0_25px_rgba(99,102,241,0.6)] hover:scale-105 transition-all flex items-center gap-2"
                       >
-                        🛸 发送到编程星球
+                        🎒 放入星际大背包
                       </button>
                       <button 
                         onClick={handleExportPDF}
