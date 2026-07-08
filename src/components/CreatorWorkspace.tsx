@@ -269,14 +269,14 @@ export default function CreatorWorkspace() {
     <div className="flex flex-col md:flex-row h-screen w-full bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 overflow-hidden print:h-auto print:bg-white print:block">
       {/* Sidebar (Hidden on Mobile & Print) */}
       <aside className="hidden md:flex w-64 border-r border-white/40 bg-white/60  flex-col shadow-sm z-10 print:hidden">
-        <div className="h-20 flex items-center px-6 border-b border-white/40">
+        <a href="/" className="h-20 flex items-center px-6 border-b border-white/40 hover:opacity-80 transition-opacity">
           <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center mr-3 shadow-md">
             <span className="text-white text-lg font-bold leading-none mt-[-2px]">✧</span>
           </div>
           <h1 className="text-xl font-black bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-pink-500 tracking-tight">
             Create Planet
           </h1>
-        </div>
+        </a>
         
         <nav className="flex-1 px-4 py-6 space-y-2">
           <button 
