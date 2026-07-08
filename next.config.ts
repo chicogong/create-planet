@@ -8,6 +8,7 @@ const withPWA = withPWAInit({
 });
 
 const nextConfig: NextConfig = {
+  turbopack: {},
   serverExternalPackages: ['playwright-core', '@sparticuz/chromium'],
   images: {
     remotePatterns: [
