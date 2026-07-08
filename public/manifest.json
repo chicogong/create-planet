@@ -1,0 +1,17 @@
+{
+  "name": "Create Planet",
+  "short_name": "创作星球",
+  "description": "专为儿童设计的AIGC创作空间",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F9F9F9",
+  "theme_color": "#4A90E2",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
