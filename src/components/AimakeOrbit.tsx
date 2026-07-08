@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Compass, BookA, Calculator, Code, Brain, Brush, X } from "lucide-react";
 
 const PLANETS = [
-  { id: "brain", name: "脑力星球", icon: Brain, href: "https://brain.aimake.cc", color: "from-blue-400 to-indigo-500", shadow: "shadow-blue-500/30" },
+  { id: "brain", name: "脑力星球", icon: Brain, href: "https://kids.aimake.cc", color: "from-blue-400 to-indigo-500", shadow: "shadow-blue-500/30" },
   { id: "math", name: "数学星球", icon: Calculator, href: "https://math.aimake.cc", color: "from-orange-400 to-red-500", shadow: "shadow-orange-500/30" },
   { id: "word", name: "单词星球", icon: BookA, href: "https://word.aimake.cc", color: "from-emerald-400 to-teal-500", shadow: "shadow-emerald-500/30" },
   { id: "code", name: "编程星球", icon: Code, href: "https://code.aimake.cc", color: "from-purple-400 to-fuchsia-500", shadow: "shadow-purple-500/30" },
