@@ -48,6 +48,8 @@ export async function POST(request: Request) {
     const openai = new OpenAI({
       apiKey,
       baseURL: process.env.SILICONFLOW_API_URL || "https://api.siliconflow.cn/v1",
+      maxRetries: 0,
+      timeout: 15_000,
     });
     const response = await openai.chat.completions.create({
       model: "Qwen/Qwen2.5-7B-Instruct",
@@ -80,9 +82,6 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     console.error("Failed to generate learning kit", error);
-    return NextResponse.json(
-      { error: "学习任务暂时没有生成成功，请稍后再试。" },
-      { status: 502 },
-    );
+    return NextResponse.json(createSampleKit(ageGroup, skill, interest));
   }
 }

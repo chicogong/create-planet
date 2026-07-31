@@ -238,7 +238,12 @@ export default function LearningKitStudio() {
           <article className="mx-auto max-w-5xl rounded-[28px] border-2 border-[#172133] bg-[#fffdf7] p-5 shadow-[8px_9px_0_#b8d9ee] sm:p-9 print:max-w-none print:rounded-none print:border-0 print:p-5 print:shadow-none">
             <header className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-dashed border-[#b9c5d1] pb-5">
               <div>
-                <p className="text-xs font-black uppercase tracking-[0.2em] text-[#e85f49]">Aimake · 今日探索</p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="text-xs font-black uppercase tracking-[0.2em] text-[#e85f49]">Aimake · 今日探索</p>
+                  {kit.source === "sample" ? (
+                    <span className="rounded-full bg-[#fff4cf] px-2.5 py-1 text-[11px] font-black text-[#705918]">AI 忙碌，已切换精选任务</span>
+                  ) : null}
+                </div>
                 <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">{kit.title}</h1>
                 <p className="mt-2 font-bold text-[#5c6a7e]">{kit.subtitle}</p>
               </div>
