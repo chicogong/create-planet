@@ -8,11 +8,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Create Planet - Creator Studio",
-  description: "Magical tools to forge flashcards and weave stories.",
+  title: "爱创工坊 | Aimake",
+  description: "把孩子喜欢的世界，变成今天愿意完成的一次探索。",
 };
-
-import { AimakeOrbit } from "@/components/AimakeOrbit";
 
 export default function RootLayout({
   children,
@@ -20,10 +18,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
-      <body className="h-full font-sans text-slate-800 bg-slate-50">
+    <html lang="zh-CN" className={`${inter.variable} h-full antialiased`}>
+      <body className="min-h-full font-sans text-slate-800 bg-slate-50">
         {children}
-        <AimakeOrbit />
       </body>
     </html>
   );
