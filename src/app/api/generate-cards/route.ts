@@ -81,7 +81,7 @@ export async function POST(request: Request) {
       source: "ai",
     });
   } catch (error) {
-    console.error("Failed to generate learning kit", error);
+    console.warn("Falling back to a curated learning kit", error);
     return NextResponse.json(createSampleKit(ageGroup, skill, interest));
   }
 }
