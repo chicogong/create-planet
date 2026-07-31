@@ -22,10 +22,9 @@ import {
   type LearningKit,
   type Skill,
 } from "@/lib/learning-kit";
+import { saveLearningSession } from "@/lib/learning-sessions";
 
 type StudioMode = "create" | "preview" | "play" | "result";
-
-const STORAGE_KEY = "aimake_learning_sessions_v1";
 
 const INTEREST_ICONS: Record<Interest, string> = {
   恐龙: "🦕",
@@ -136,20 +135,17 @@ export default function LearningKitStudio() {
   function finishChallenge() {
     if (!kit) return;
     const session = {
+      id: crypto.randomUUID(),
       kitTitle: kit.title,
+      ageGroup: kit.ageGroup,
       skill: kit.skill,
       interest: kit.interest,
       score,
       total: kit.cards.length,
       completedAt: Date.now(),
+      source: kit.source,
     };
-
-    try {
-      const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]") as unknown[];
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([session, ...current].slice(0, 20)));
-    } catch {
-      // The result still works when private browsing blocks storage.
-    }
+    void saveLearningSession(session);
     setMode("result");
   }
 
@@ -184,7 +180,7 @@ export default function LearningKitStudio() {
               把孩子喜欢的世界，<span className="relative inline-block text-[#e85f49] after:absolute after:-bottom-1 after:left-0 after:h-2 after:w-full after:rounded-full after:bg-[#ffcb66]/70 after:content-['']">变成一次探索</span>。
             </h1>
             <p className="mt-6 max-w-lg text-lg font-medium leading-8 text-[#526179]">
-              选择年龄、要练习的能力和孩子最近喜欢的主题。1 分钟生成一套能打印、也能马上玩的亲子学习任务。
+              选择年龄、要练习的能力和孩子最近喜欢的主题。马上得到一套能打印、也能直接玩的亲子学习任务。
             </p>
             <div className="mt-7 flex flex-wrap gap-4 text-sm font-bold text-[#48566d]">
               <span className="flex items-center gap-2"><Clock3 size={17} className="text-[#e85f49]" /> 约 8 分钟</span>
@@ -214,7 +210,7 @@ export default function LearningKitStudio() {
               {isGenerating ? "正在准备探索任务…" : "生成我的学习任务"}
               {isGenerating ? null : <ArrowRight size={20} />}
             </button>
-            <p className="mt-4 text-center text-xs font-medium text-[#7a879a]">没有配置 AI 时会使用经过设计的示例任务，产品仍可完整体验。</p>
+            <p className="mt-4 text-center text-xs font-medium text-[#7a879a]">由适龄精选任务即时组合，不等待，也不上传孩子的信息。</p>
           </div>
         </section>
       ) : null}
@@ -240,8 +236,8 @@ export default function LearningKitStudio() {
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="text-xs font-black uppercase tracking-[0.2em] text-[#e85f49]">Aimake · 今日探索</p>
-                  {kit.source === "sample" ? (
-                    <span className="rounded-full bg-[#fff4cf] px-2.5 py-1 text-[11px] font-black text-[#705918]">AI 忙碌，已切换精选任务</span>
+                  {kit.source === "curated" ? (
+                    <span className="rounded-full bg-[#fff4cf] px-2.5 py-1 text-[11px] font-black text-[#705918]">适龄精选任务</span>
                   ) : null}
                 </div>
                 <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">{kit.title}</h1>

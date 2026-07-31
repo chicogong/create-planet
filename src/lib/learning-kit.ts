@@ -24,7 +24,7 @@ export type LearningKit = {
   interest: Interest;
   durationMinutes: number;
   cards: LearningCard[];
-  source: "ai" | "sample";
+  source: "ai" | "curated";
 };
 
 const ICONS: Record<Interest, string[]> = {
@@ -56,7 +56,7 @@ const SAMPLE_PROMPTS: Record<Skill, Array<Omit<LearningCard, "id" | "icon">>> = 
   ],
 };
 
-export function createSampleKit(ageGroup: AgeGroup, skill: Skill, interest: Interest): LearningKit {
+export function createCuratedKit(ageGroup: AgeGroup, skill: Skill, interest: Interest): LearningKit {
   return {
     title: `${interest}探索任务`,
     subtitle: `为 ${ageGroup}孩子准备的 ${skill} 小挑战`,
@@ -64,7 +64,7 @@ export function createSampleKit(ageGroup: AgeGroup, skill: Skill, interest: Inte
     skill,
     interest,
     durationMinutes: 8,
-    source: "sample",
+    source: "curated",
     cards: SAMPLE_PROMPTS[skill].map((card, index) => ({
       ...card,
       id: `${skill}-${interest}-${index + 1}`,
