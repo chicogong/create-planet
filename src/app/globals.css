@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f3efe4;
+  --foreground: #183f36;
+  --font-display: "Arial Rounded MT Bold", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
 @theme inline {
@@ -12,15 +13,80 @@
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
 }
 
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+}
+
+.print-preview-frame {
+  width: 100%;
+  max-width: 760px;
+  aspect-ratio: 760 / 1075;
+  container-type: inline-size;
+  position: relative;
+}
+
+.printable-sheet {
+  width: 760px;
+  height: 1075px;
+  max-width: none;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 2px solid #183f36;
+  border-radius: 2px;
+  padding: 42px;
+  box-shadow: 12px 14px 0 rgba(10, 37, 31, 0.28);
+  transform: scale(calc(100cqw / 760px));
+  transform-origin: top left;
+}
+
+.cut-card {
+  border: 2px dashed #b98a96;
+}
+
+.explorer-stage {
+  background-color: #183f36;
+  background-image: radial-gradient(rgba(243, 239, 228, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.paper-tape {
+  position: relative;
+  z-index: 2;
+  width: 116px;
+  height: 30px;
+  margin: 0 auto -16px;
+  transform: rotate(-2deg);
+  background: rgba(255, 216, 77, 0.88);
+  clip-path: polygon(3% 7%, 98% 0, 94% 94%, 0 100%);
+}
+
+.mission-ticket {
+  background-image: linear-gradient(90deg, rgba(24, 63, 54, 0.035) 1px, transparent 1px),
+    linear-gradient(rgba(24, 63, 54, 0.035) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@media (max-width: 639px) {
+  .print-preview-frame {
+    overflow: hidden;
+  }
+
+  .printable-sheet {
+    border-radius: 1px;
+    box-shadow: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -37,11 +103,50 @@ a {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 12mm;
+    margin: 0;
   }
+
   body {
     background: white !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+  }
+
+  html,
+  body,
+  main {
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #print-sheet,
+  #print-sheet * {
+    visibility: visible !important;
+  }
+
+  #print-sheet {
+    position: absolute;
+    inset: 0;
+    width: 210mm !important;
+    max-width: none !important;
+    height: 297mm !important;
+    min-height: 0 !important;
+    aspect-ratio: auto;
+    overflow: hidden;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 12mm !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .no-print {
+    display: none !important;
   }
 }
