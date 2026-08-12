@@ -463,10 +463,11 @@ export default function CreatorWorkspace() {
                               timestamp: Date.now()
                             };
                             
-                            backpack.unshift(newItem);
-                            
                             // Save updated backpack to Hub
-                            await aimakeHub?.setItem("aimake_backpack", backpack);
+                            await aimakeHub?.setItem(
+                              "aimake_backpack",
+                              [newItem, ...backpack.filter((item) => item?.id !== newItem.id)].slice(0, 20),
+                            );
                             alert("✅ 创意资产已存入你的【星际大背包】！所有星球互通可用！");
                           } catch (e) {
                             console.error(e);
