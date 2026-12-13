@@ -1,4 +1,4 @@
-# Create Planet（爱创工坊）
+# Create Planet（亲子探索包）
 
 [create.aimake.cc](https://create.aimake.cc) 是 Aimake 当前的核心学习任务工具。家长选择孩子的年龄、练习能力和兴趣主题，即时得到一套约 8 分钟、可打印也可直接玩的亲子任务。
 
